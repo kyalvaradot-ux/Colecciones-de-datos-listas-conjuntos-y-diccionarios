@@ -1,0 +1,53 @@
+# Programa para registrar estudiantes y sus notas
+
+# Crear el diccionario
+estudiantes = {}
+
+# Agregar datos iniciales
+estudiantes["Ana"] = 9
+estudiantes["Luis"] = 8
+estudiantes["Carlos"] = 10
+
+# Mostrar menú
+while True:
+    print("\n--- MENÚ ---")
+    print("1. Mostrar estudiantes")
+    print("2. Agregar estudiante")
+    print("3. Buscar estudiante")
+    print("4. Eliminar estudiante")
+    print("5. Salir")
+
+    opcion = input("Seleccione una opción: ")
+
+    if opcion == "1":
+        print("\nLista de estudiantes:")
+        for nombre, nota in estudiantes.items():
+            print(nombre, ":", nota)
+
+    elif opcion == "2":
+        nombre = input("Ingrese el nombre del estudiante: ")
+        nota = float(input("Ingrese la nota: "))
+        estudiantes[nombre] = nota
+        print("Estudiante agregado correctamente")
+
+    elif opcion == "3":
+        nombre = input("Ingrese el nombre a buscar: ")
+        if nombre in estudiantes:
+            print("La nota de", nombre, "es:", estudiantes[nombre])
+        else:
+            print("El estudiante no existe")
+
+    elif opcion == "4":
+        nombre = input("Ingrese el nombre a eliminar: ")
+        if nombre in estudiantes:
+            del estudiantes[nombre]
+            print("Estudiante eliminado correctamente")
+        else:
+            print("El estudiante no existe")
+
+    elif opcion == "5":
+        print("Programa finalizado")
+        break
+
+    else:
+        print("Opción no válida, intente nuevamente")
